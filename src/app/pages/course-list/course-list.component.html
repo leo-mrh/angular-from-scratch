@@ -1,0 +1,51 @@
+<div class="course-list-container">
+  <div class="header">
+    <h1>EduUTVT - Gestión de Cursos</h1>
+    <button class="btn btn-primary" routerLink="/course-form">
+      <i class="icon-plus"></i>
+      Nuevo Curso
+    </button>
+    
+  </div>
+
+ 
+  <div class="courses-grid" *ngIf="courses$ | async as courses; else noCourses">
+    <div class="course-card" *ngFor="let course of courses">
+      <div class="course-header">
+        <h3>{{ course.name }}</h3>
+        <span class="level-badge" [ngClass]="getLevelBadgeClass(course.nivel)">
+          {{ course.nivel }}
+        </span>
+      </div>
+      
+      <div class="course-details">
+        <div class="detail-item">
+          <span class="label">Duración:</span>
+          <span class="value">{{ course.duration }} horas</span>
+        </div>
+        
+        <div class="detail-item">
+          <span class="label">Cuatrimestre:</span>
+          <span class="value">{{ course.cuatrimestre }}</span>
+        </div>
+        
+        
+      </div>
+
+      <div class="course-actions">
+        <button class="btn btn-secondary" [routerLink]="['/course-form', course.id]">
+          <i class="icon-edit"></i>
+          Editar
+        </button>
+        <button class="btn btn-danger" (click)="deleteCourse(course.id)">
+          <i class="icon-delete"></i>
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noCourses>
+    
+  </ng-template>
+</div>

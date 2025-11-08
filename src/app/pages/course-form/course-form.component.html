@@ -1,0 +1,109 @@
+<div class="course-form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Editar Curso' : 'Nuevo Curso' }}</h1>
+    <button class="btn btn-secondary" (click)="onCancel()">
+      <i class="icon-back"></i>
+      Volver
+    </button>
+  </div>
+
+  <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="course-form">
+    <div class="form-group">
+      <label for="name" class="form-label">
+        Nombre del Curso <span class="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="name"
+        formControlName="name"
+        class="form-control"
+        [class.is-invalid]="isFieldInvalid('name')"
+        placeholder="Ingresa el nombre del curso"
+      />
+      <div class="invalid-feedback" *ngIf="isFieldInvalid('name')">
+        {{ getFieldError('name') }}
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="duration" class="form-label">
+          Duración (horas) <span class="required">*</span>
+        </label>
+        <input
+          type="number"
+          id="duration"
+          formControlName="duration"
+          class="form-control"
+          [class.is-invalid]="isFieldInvalid('duration')"
+          placeholder="Ej: 40"
+          min="1"
+          max="200"
+        />
+        <div class="invalid-feedback" *ngIf="isFieldInvalid('duration')">
+          {{ getFieldError('duration') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cuatrimestre" class="form-label">
+          Cuatrimestre <span class="required">*</span>
+        </label>
+        <select
+          id="cuatrimestre"
+          formControlName="cuatrimestre"
+          class="form-control"
+          [class.is-invalid]="isFieldInvalid('cuatrimestre')"
+        >
+          <option value="">Selecciona un cuatrimestre</option>
+          <option *ngFor="let cuatrimestre of cuatrimestresDisponibles" [value]="cuatrimestre">
+            Cuatrimestre {{ cuatrimestre }}
+          </option>
+        </select>
+        <div class="invalid-feedback" *ngIf="isFieldInvalid('cuatrimestre')">
+          {{ getFieldError('cuatrimestre') }}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">
+        Nivel del Curso <span class="required">*</span>
+      </label>
+      <div class="radio-group">
+        <div class="radio-item" *ngFor="let nivel of nivelesDisponibles">
+          <input
+            type="radio"
+            [id]="'nivel-' + nivel"
+            [value]="nivel"
+            formControlName="nivel"
+            class="radio-input"
+          />
+          <label [for]="'nivel-' + nivel" class="radio-label">
+            <span class="radio-custom"></span>
+            <span class="radio-text">{{ nivel }}</span>
+          </label>
+        </div>
+      </div>
+      <div class="invalid-feedback" *ngIf="isFieldInvalid('nivel')">
+        {{ getFieldError('nivel') }}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        Cancelar
+      </button>
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="courseForm.invalid"
+      >
+        <i class="icon-save"></i>
+        {{ isEditMode ? 'Actualizar Curso' : 'Crear Curso' }}
+      </button>
+    </div>
+  </form>
+
+
+</div>
